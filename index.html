@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر برو سبورت | ProSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #121212;
+            --card-bg: #1e1e1e;
+            --accent: #ccff00; /* أخضر نيون رياضي */
+            --text-light: #ffffff;
+            --text-gray: #aaaaaa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+        }
+
+        /* الشريط العلوي */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: #0a0a0a;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #2a2a2a;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .phone-link {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 700;
+            background-color: #1e1e1e;
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            transition: 0.2s;
+            direction: ltr;
+        }
+
+        .phone-link:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .cart-btn {
+            background-color: var(--accent);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s;
+        }
+
+        .cart-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* الواجهة الرئيسية */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(18,18,18,1)), 
+                        url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1500&q=80') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 25px;
+            max-width: 600px;
+        }
+
+        /* أزرار الفلترة */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--card-bg);
+            color: var(--text-light);
+            border: 1px solid #333;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--accent);
+            color: #000;
+            font-weight: bold;
+        }
+
+        /* شبكة المنتجات */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            padding: 20px 5% 60px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid #2a2a2a;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-category {
+            font-size: 0.8rem;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin: 5px 0 10px;
+        }
+
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: 900;
+        }
+
+        .add-btn {
+            background-color: #333;
+            color: #fff;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .add-btn:hover {
+            background-color: var(--accent);
+            color: #000;
+            font-weight: bold;
+        }
+
+        /* نافذة السلة الجانبية */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            left: -350px;
+            width: 350px;
+            height: 100%;
+            background-color: #181818;
+            box-shadow: 5px 0 15px rgba(0,0,0,0.5);
+            padding: 25px;
+            transition: left 0.3s ease;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .cart-modal.open {
+            left: 0;
+        }
+
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+            margin: 20px 0;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        /* تذييل الصفحة */
+        footer {
+            background-color: #0a0a0a;
+            border-top: 1px solid #2a2a2a;
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-gray);
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">PRO<span style="color:#fff">SPORT</span></div>
+        <div class="header-actions">
+            <a href="tel:733730312" class="phone-link">📞 733730312</a>
+            <button class="cart-btn" onclick="toggleCart()">
+                🛒 السلة (<span id="cart-count">0</span>)
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>تجاوز حدودك الرياضية</h1>
+        <p>أحدث الأحذية، الملابس الرياضية، ومعدات الجيم الاحترافية بأعلى جودة.</p>
+    </section>
+
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterProducts('all', this)">الكل</button>
+        <button class="filter-btn" onclick="filterProducts('shoes', this)">أحذية جري</button>
+        <button class="filter-btn" onclick="filterProducts('gym', this)">معدات جيم</button>
+        <button class="filter-btn" onclick="filterProducts('clothes', this)">ملابس رياضية</button>
+    </div>
+
+    <div class="products-grid" id="products-container"></div>
+
+    <div class="cart-modal" id="cart-modal">
+        <div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2>سلة المشتريات</h2>
+                <button onclick="toggleCart()" style="background:none; border:none; color:#fff; font-size:1.5rem; cursor:pointer;">✕</button>
+            </div>
+            <div class="cart-items" id="cart-items"></div>
+        </div>
+        <div>
+            <h3>الإجمالي: <span id="cart-total" style="color:var(--accent)">0</span> $</h3>
+            <button class="cart-btn" style="width:100%; justify-content:center; margin-top:15px;" onclick="checkout()">إتمام الطلب عبر واتساب</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>للطلب والاستفسار المباشر: <a href="https://wa.me/967733730312" target="_blank" dir="ltr">733730312</a></p>
+        <p style="margin-top: 8px; font-size: 0.9rem;">جميع الحقوق محفوظة &copy; 2026 متجر برو سبورت</p>
+    </footer>
+
+    <script>
+        // 1. مصفوفة بيانات المنتجات
+        const products = [
+            {
+                id: 1,
+                name: "حذاء جري الترا بوست",
+                category: "shoes",
+                catName: "أحذية جري",
+                price: 120,
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 2,
+                name: "طقم دامبلز احترافي 20 كجم",
+                category: "gym",
+                catName: "معدات جيم",
+                price: 85,
+                image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 3,
+                name: "تيشيرت تدريب ضاغط",
+                category: "clothes",
+                catName: "ملابس رياضية",
+                price: 35,
+                image: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 4,
+                name: "حذاء كرة قدم احترافي",
+                category: "shoes",
+                catName: "أحذية جري",
+                price: 140,
+                image: "https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        let cart = [];
+
+        // 2. دالة عرض المنتجات في الصفحة
+        function renderProducts(items) {
+            const container = document.getElementById('products-container');
+            container.innerHTML = items.map(product => `
+                <div class="product-card">
+                    <img src="${product.image}" alt="${product.name}" class="product-img">
+                    <div class="product-info">
+                        <span class="product-category">${product.catName}</span>
+                        <h3 class="product-title">${product.name}</h3>
+                        <div class="product-bottom">
+                            <span class="price">${product.price} $</span>
+                            <button class="add-btn" onclick="addToCart(${product.id})">+ أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 3. دالة فلترة المنتجات حسب القسم
+        function filterProducts(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            if (category === 'all') {
+                renderProducts(products);
+            } else {
+                const filtered = products.filter(p => p.category === category);
+                renderProducts(filtered);
+            }
+        }
+
+        // 4. دوال إدارة سلة التسوق
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            cart.push(product);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const cartItemsContainer = document.getElementById('cart-items');
+            
+            cartItemsContainer.innerHTML = cart.map((item, index) => `
+                <div class="cart-item">
+                    <span>${item.name}</span>
+                    <span>${item.price} $ <button onclick="removeFromCart(${index})" style="color:red; background:none; border:none; cursor:pointer; margin-right:5px;">✕</button></span>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('cart-total').innerText = total;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-modal').classList.toggle('open');
+        }
+
+        // 5. إرسال الطلب مباشرة إلى واتساب برقمك
+        function checkout() {
+            if (cart.length === 0) {
+                alert("السلة فارغة!");
+                return;
+            }
+            
+            const total = document.getElementById('cart-total').innerText;
+            const itemsList = cart.map((item, i) => `${i + 1}. ${item.name} (${item.price}$)`).join('%0A');
+            const message = `مرحباً متجر برو سبورت، أرغب بطلب المنتجات التالية:%0A${itemsList}%0A*الإجمالي: ${total} $*`;
+            
+            window.open(`https://wa.me/967733730312?text=${message}`, '_blank');
+            
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+
+        // تشغيل الدالة عند فتح الصفحة
+        renderProducts(products);
+    </script>
+</body>
+</html>
